@@ -175,7 +175,7 @@ export const ABOUT_CONTENT = {
   leadPhrase:
     "output is schema-validated, answers cite their evidence, and risky actions wait for a human to approve them",
   paragraphs: [
-    "I'm a third-year Computer Science student at KIET Group of Institutions and an AWS Certified AI Practitioner. I build LLM-powered applications that don't just generate text: output is schema-validated, answers cite their evidence, and risky actions wait for a human to approve them.",
+    "I'm a third-year Computer Science student at KIET Group of Institutions. I build LLM-powered applications that don't just generate text: output is schema-validated, answers cite their evidence, and risky actions wait for a human to approve them.",
     "I back that with production-style backend work: REST APIs, PayPal webhooks, role-based access, audit logs, async job queues, and tests that run in CI. I'm strong in Data Structures and Algorithms, and I'm looking for a Software Engineering internship where I can ship real features.",
   ],
   bentoFacts: [
