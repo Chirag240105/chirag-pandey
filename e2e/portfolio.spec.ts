@@ -42,6 +42,18 @@ test.describe('Portfolio smoke tests', () => {
 
     const firstProjectHeading = page.locator('#projects article h3').first();
     await firstProjectHeading.scrollIntoViewIfNeeded();
+
+    // Verify all featured project preview images load rather than falling back to placeholders.
+    const projectImages = page.locator('#projects article img');
+    await expect(projectImages).toHaveCount(3);
+    for (const img of await projectImages.all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect(img).toBeVisible();
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+        .toBe(true);
+    }
+
     const projectTitle = (await firstProjectHeading.textContent())?.trim() ?? '';
     expect(projectTitle.length).toBeGreaterThan(0);
 

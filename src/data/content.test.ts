@@ -48,6 +48,18 @@ describe('portfolio content integrity', () => {
     // Slugs are used as React keys and identifiers across project cards and modals.
     expect(new Set(slugs).size).toBe(slugs.length);
 
+    for (const project of FEATURED_PROJECTS) {
+      // Every featured project preview image must exist under public/ so cards never fall back.
+      expect(project.image.startsWith('/')).toBe(true);
+      const imageFilePath = path.resolve(
+        process.cwd(),
+        'public',
+        project.image.replace(/^\/+/, '')
+      );
+      expect(fs.existsSync(imageFilePath)).toBe(true);
+      expect(fs.statSync(imageFilePath).size).toBeGreaterThan(0);
+    }
+
     for (const project of allProjects) {
       expect(project.title.trim().length).toBeGreaterThan(0);
       expect(project.stack.length).toBeGreaterThan(0);

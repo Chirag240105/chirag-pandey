@@ -102,7 +102,7 @@ export function ProjectMedia({
               {getBlueprintIcon(slug)}
             </div>
             <span className="font-mono text-[11px] text-[#9AA8BD]">
-              /assets/projects/{slug}.png
+              {image}
             </span>
           </div>
 
