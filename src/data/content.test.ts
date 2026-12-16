@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   ABOUT_CONTENT,
@@ -15,8 +17,15 @@ describe('portfolio content integrity', () => {
     expect(PERSONAL_INFO.fullName.trim().length).toBeGreaterThan(0);
     expect(PERSONAL_INFO.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
     expect(PERSONAL_INFO.location).not.toContain('[CITY]');
-    // Resume URL is served from public/assets/, so it must be root-relative.
+    // Resume URL is served from public/assets/, so it must be root-relative and exist on disk.
     expect(PERSONAL_INFO.resumeUrl.startsWith('/')).toBe(true);
+    const resumeFilePath = path.resolve(
+      process.cwd(),
+      'public',
+      PERSONAL_INFO.resumeUrl.replace(/^\/+/, '')
+    );
+    expect(fs.existsSync(resumeFilePath)).toBe(true);
+    expect(fs.statSync(resumeFilePath).size).toBeGreaterThan(0);
   });
 
   it('includes the About leadPhrase inside the first bio paragraph', () => {

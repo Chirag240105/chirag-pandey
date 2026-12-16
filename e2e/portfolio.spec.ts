@@ -21,6 +21,13 @@ test.describe('Portfolio smoke tests', () => {
     await expect(page.locator('#projects')).toBeAttached();
     await expect(page.locator('#contact')).toBeAttached();
 
+    // Verify the Resume link points to a valid served PDF in the production bundle.
+    const resumeHref = await page.getByRole('link', { name: 'Resume' }).first().getAttribute('href');
+    expect(resumeHref).toBeTruthy();
+    const resumeRes = await page.request.get(resumeHref!);
+    expect(resumeRes.ok()).toBe(true);
+    expect(resumeRes.headers()['content-type']).toContain('application/pdf');
+
     // Ensure no uncaught exceptions occurred during hydration or scroll setup.
     expect(pageErrors).toEqual([]);
   });
