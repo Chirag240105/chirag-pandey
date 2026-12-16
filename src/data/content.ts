@@ -116,7 +116,7 @@ export const PERSONAL_INFO = {
   email: 'pandeychirag651@gmail.com',
   phone: '+91-9310599403',
   resumeUrl: '/assets/Chirag_Pandey_Resume.pdf',
-  location: '[CITY], India', // Replace [CITY] with your city
+  location: 'Delhi-NCR, India',
   year: new Date().getFullYear(),
 };
 

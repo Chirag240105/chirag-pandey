@@ -14,6 +14,7 @@ describe('portfolio content integrity', () => {
   it('defines valid personal metadata and resume path', () => {
     expect(PERSONAL_INFO.fullName.trim().length).toBeGreaterThan(0);
     expect(PERSONAL_INFO.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+    expect(PERSONAL_INFO.location).not.toContain('[CITY]');
     // Resume URL is served from public/assets/, so it must be root-relative.
     expect(PERSONAL_INFO.resumeUrl.startsWith('/')).toBe(true);
   });
